@@ -1,0 +1,46 @@
+{
+  "expo": {
+    "name": "BotanIQ",
+    "slug": "botaniq",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.botaniq.app"
+    },
+    "android": {
+      "package": "com.botaniq.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#E6F4FE",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "permissions": [
+        "android.permission.RECORD_AUDIO"
+      ]
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-font",
+      "expo-notifications",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "BotanIQ, yaprak analizi için galerinizden fotoğraf seçmenize izin ister.",
+          "cameraPermission": "BotanIQ, yaprak analizi için fotoğraf çekmenize izin ister."
+        }
+      ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "55db2029-a94a-420a-8b0b-60afb1be23d3"
+      }
+    }
+  }
+}

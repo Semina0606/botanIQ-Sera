@@ -1,0 +1,35 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BotanIQ — Bitki bakım arkadaşın</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F6F1E4;--card:#FFFDF7;--ink:#17261C;--mut:#5D6B5F;--leaf:#1F6B45;--on:#fff;--water:#D5EDF8}
+body.d{--bg:#0C1712;--card:#14251D;--ink:#EEF5E6;--mut:#9DB3A3;--leaf:#B9E66C;--on:#0C1712;--water:#17364A}
+*{box-sizing:border-box;margin:0}body{background:#d9d3c3;display:grid;place-items:center;min-height:100vh;padding:10px;font:14px 'Plus Jakarta Sans',system-ui,sans-serif}
+.ph{position:relative;width:min(390px,100%);height:750px;max-height:95vh;background:var(--bg);color:var(--ink);border-radius:38px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 24px 60px #0005}
+main{flex:1;overflow:auto;padding:20px}h1,h2{font-family:Fraunces,Georgia,serif}h1{font-size:25px;margin-bottom:12px}h2{font-size:17px}small{color:var(--mut)}
+.card{background:var(--card);border-radius:24px;padding:16px;margin-bottom:12px}.fact{background:var(--water);border-radius:100px 24px 24px 24px;padding:26px 22px}
+.row{display:flex;gap:12px;align-items:center}svg{width:84px;flex:none}
+button{font:600 13px 'Plus Jakarta Sans',system-ui;border:0;border-radius:99px;min-height:44px;padding:10px 15px;background:var(--leaf);color:var(--on);cursor:pointer;margin:8px 4px 0 0}button.g{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--mut)}
+nav{display:flex;justify-content:space-around;background:var(--card);padding:4px 8px 12px}nav button{background:none;color:var(--mut)}nav .a{color:var(--on);background:var(--leaf)}
+#n{position:absolute;top:10px;left:12px;right:12px;background:var(--card);border-radius:20px;padding:14px;box-shadow:0 8px 30px #0006;transform:translateY(-200%);transition:transform .4s}#n.s{transform:none}
+.leaf{transition:transform .8s;transform-origin:42px 50px}.dry .l{transform:rotate(-50deg)}.dry .r{transform:rotate(50deg)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<div class="ph"><main id="m"></main><nav><button data-t="t">Bugün</button><button data-t="p">Bitkilerim</button><button data-t="k">Keşfet</button></nav><div id="n" role="status"></div></div>
+<script>
+const P=[{n:'Fesleğen',l:0,i:2,c:'Üst 1-2 cm kuruysa sula.',g:'Bol güneş'},{n:'Monstera',l:4,i:7,c:'Üst 3-5 cm kuruysa sula.',g:'Dolaylı ışık · kedi/köpeğe zehirli'},{n:'Paşa kılıcı',l:12,i:18,c:'Toprak tamamen kurusun.',g:'Az ışığa dayanır · kedi/köpeğe zehirli'}];
+const F=[['Susuz görünen bitki boğulmuş olabilir','Köklerin de havaya ihtiyacı var. Sulamadan önce toprağa bak.'],['Dibe çakıl drenajı artırmaz','Delikli saksı ve geçirgen toprak daha işe yarar.'],['Orkide kökü renk değiştirir','Islakken yeşil, susayınca gümüş gri görünür.']];
+let t='t',f=0,h;const $=s=>document.querySelector(s);
+const pot=p=>`<svg class="${p.l<1?'dry':''}" viewBox="0 0 84 100" aria-hidden="true"><path d="M42 62V32" stroke="#4C9A52" stroke-width="5"/><path class="leaf l" fill="#4C9A52" d="M42 50C14 54 6 36 9 28c19-3 33 6 33 22z"/><path class="leaf r" fill="#6DB35A" d="M42 50c28 4 36-14 33-22-19-3-33 6-33 22z"/><path fill="#C9684A" d="M16 60h52l-8 38H24z"/><circle cx="34" cy="75" r="3"/><circle cx="50" cy="75" r="3"/><path fill="none" stroke="#111" stroke-width="2.5" d="${p.l<1?'M35 87q7-6 14 0':'M35 83q7 7 14 0'}"/></svg>`;
+const card=(p,i)=>`<div class="card"><div class="row">${pot(p)}<div><h2>${p.n}</h2><p><b>${p.l<1?'Bugün kontrol et':p.l+' gün sonra kontrol'}</b></p><small>${p.c}<br>${p.g}</small></div></div>${p.l<1?`<button data-w="${i}">Suladım</button><button class="g" data-s="${i}">Toprak hâlâ nemli</button>`:''}</div>`;
+const fact=()=>`<div class="card fact"><small>Biliyor muydun?</small><h2>${F[f][0]}</h2><p>${F[f][1]}</p></div>`;
+function draw(){const due=P.filter(p=>p.l<1).length;
+$('#m').innerHTML=t=='t'?`<h1>${due?due+' bitki seni bekliyor':'Herkes keyifli 🌿'}</h1>`+P.map((p,i)=>p.l<1?card(p,i):'').join('')+fact()+`<button data-a="w">Sulama bildirimini dene</button><button class="g" data-a="f">Günlük bilgiyi dene</button>`
+:t=='p'?'<h1>Bitkilerim</h1>'+P.map(card).join(''):'<h1>Keşfet</h1>'+fact()+'<button data-a="x">Başka bilgi</button><button class="g" data-a="d">Açık / koyu tema</button>';
+document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('a',b.dataset.t==t))}
+function note(a,b){const n=$('#n');n.innerHTML=`<small>BotanIQ · şimdi</small><h2>${a}</h2>${b}`;n.className='s';clearTimeout(h);h=setTimeout(()=>n.className='',4000)}
+document.onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+if(d.t)t=d.t;if(d.w)P[d.w].l=P[d.w].i;if(d.s)P[d.s].l=2;
+if(d.a=='w')note('Bitkini sulama zamanı 💧','Fesleğen: önce toprağa parmağını batır.');
+if(d.a=='f'){f=(f+1)%F.length;note(F[f][0],F[f][1])}if(d.a=='x')f=(f+1)%F.length;if(d.a=='d')document.body.classList.toggle('d');draw()};
+if(matchMedia('(prefers-color-scheme:dark)').matches)document.body.className='d';draw();
+</script></body></html>

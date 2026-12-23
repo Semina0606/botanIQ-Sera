@@ -1,0 +1,43 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "users": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid",
+        "plants": {
+          "$p": {
+            ".validate": "newData.hasChildren(['speciesId','nickname','intervalDays','createdAt'])",
+            "nickname": {
+              ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 60"
+            },
+            "intervalDays": {
+              ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 60"
+            }
+          }
+        }
+      }
+    },
+    "sensors": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid && !newData.exists()"
+      }
+    },
+    "aiRequests": {
+      "$uid": {
+        "$id": {
+          ".write": "auth != null && auth.uid === $uid && !data.exists()",
+          ".validate": "newData.child('image').isString() && newData.child('image').val().length <= 400000"
+        }
+      }
+    },
+    "aiResults": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid && !newData.exists()"
+      }
+    }
+  }
+}

@@ -1,0 +1,122 @@
+[
+ {
+  "id": "feslegen",
+  "ad": "Fesleğen",
+  "aralikGun": 2,
+  "kontrol": "Üst 1-2 cm kuruysa sula",
+  "isik": "Bol güneş",
+  "azSuBelirtisi": "Yapraklar sarkar",
+  "fazlaSuBelirtisi": "Gövde dibi kararır",
+  "evcilUyari": null
+ },
+ {
+  "id": "domates",
+  "ad": "Domates (saksı)",
+  "aralikGun": 2,
+  "kontrol": "Üst 2-3 cm kuruysa bol sula",
+  "isik": "Günde 6+ saat güneş",
+  "azSuBelirtisi": "Yaprak sarkar, çiçek döker",
+  "fazlaSuBelirtisi": "Alt yapraklar sararır",
+  "evcilUyari": "Yaprak ve gövdesi evcil hayvanlar için zararlıdır"
+ },
+ {
+  "id": "biber",
+  "ad": "Biber",
+  "aralikGun": 3,
+  "kontrol": "Üst 2 cm kuruysa sula",
+  "isik": "Bol güneş",
+  "azSuBelirtisi": "Yaprak sarkar",
+  "fazlaSuBelirtisi": "Yaprak sararır",
+  "evcilUyari": null
+ },
+ {
+  "id": "cilek",
+  "ad": "Çilek",
+  "aralikGun": 2,
+  "kontrol": "Üst 1-2 cm kuruysa sula",
+  "isik": "Güneşli",
+  "azSuBelirtisi": "Yaprak kenarı kurur",
+  "fazlaSuBelirtisi": "Meyve ve kök çürür",
+  "evcilUyari": null
+ },
+ {
+  "id": "nane",
+  "ad": "Nane",
+  "aralikGun": 2,
+  "kontrol": "Toprak hafif nemli kalsın",
+  "isik": "Yarı güneş",
+  "azSuBelirtisi": "Hızla sarkar",
+  "fazlaSuBelirtisi": "Kökte çürüme",
+  "evcilUyari": null
+ },
+ {
+  "id": "monstera",
+  "ad": "Monstera",
+  "aralikGun": 7,
+  "kontrol": "Üst 3-5 cm kuruysa sula",
+  "isik": "Aydınlık, dolaylı",
+  "azSuBelirtisi": "Kenarlar kurur",
+  "fazlaSuBelirtisi": "Sararma, kahverengi leke",
+  "evcilUyari": "Kedi ve köpek için zehirli"
+ },
+ {
+  "id": "pothos",
+  "ad": "Salon sarmaşığı (Pothos)",
+  "aralikGun": 7,
+  "kontrol": "Üst 3 cm kuruysa sula",
+  "isik": "Az-orta ışık",
+  "azSuBelirtisi": "Yaprak incelip sarkar",
+  "fazlaSuBelirtisi": "Sararma",
+  "evcilUyari": "Kedi ve köpek için zehirli"
+ },
+ {
+  "id": "baris",
+  "ad": "Barış çiçeği",
+  "aralikGun": 6,
+  "kontrol": "Üst 2-3 cm kuruysa sula",
+  "isik": "Dolaylı ışık",
+  "azSuBelirtisi": "Bütün bitki sarkar",
+  "fazlaSuBelirtisi": "Yaprak sararır",
+  "evcilUyari": "Kedi ve köpek için zehirli"
+ },
+ {
+  "id": "pasa",
+  "ad": "Paşa kılıcı",
+  "aralikGun": 18,
+  "kontrol": "Toprak tamamen kurusun",
+  "isik": "Az ışığa dayanır",
+  "azSuBelirtisi": "Yaprak buruşur",
+  "fazlaSuBelirtisi": "Dipten yumuşar",
+  "evcilUyari": "Kedi ve köpek için zehirli"
+ },
+ {
+  "id": "aloe",
+  "ad": "Aloe vera",
+  "aralikGun": 16,
+  "kontrol": "Toprak tamamen kurusun",
+  "isik": "Aydınlık",
+  "azSuBelirtisi": "Yaprak incelir",
+  "fazlaSuBelirtisi": "Yaprak saydamlaşır, yumuşar",
+  "evcilUyari": "Evcil hayvanlar için zararlı"
+ },
+ {
+  "id": "kaktus",
+  "ad": "Kaktüs",
+  "aralikGun": 21,
+  "kontrol": "Toprak tamamen kurusun",
+  "isik": "Bol güneş",
+  "azSuBelirtisi": "Büzüşür",
+  "fazlaSuBelirtisi": "Dipten çürür",
+  "evcilUyari": null
+ },
+ {
+  "id": "orkide",
+  "ad": "Orkide (Phalaenopsis)",
+  "aralikGun": 8,
+  "kontrol": "Kökler gümüş griye dönünce suya daldır, süzdür",
+  "isik": "Dolaylı ışık",
+  "azSuBelirtisi": "Kök ve yaprak buruşur",
+  "fazlaSuBelirtisi": "Kökler kahverengileşir",
+  "evcilUyari": null
+ }
+]

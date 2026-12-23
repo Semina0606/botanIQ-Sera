@@ -1,0 +1,202 @@
+[
+ {
+  "id": 1,
+  "baslik": "Susuz görünen bitki aslında fazla sudan boğulmuş olabilir",
+  "metin": "Köklerin de havaya ihtiyacı var. Sarkan bitkiyi sulamadan önce toprağa bak."
+ },
+ {
+  "id": 2,
+  "baslik": "Parmak testi",
+  "metin": "Parmağını toprağa 2-3 cm batır. Yüzey kuru görünse de altı ıslak olabilir."
+ },
+ {
+  "id": 3,
+  "baslik": "Saksıyı tart",
+  "metin": "Sulamadan sonra ve kuruyken kaldır; ağırlık farkı suyu anlatır."
+ },
+ {
+  "id": 4,
+  "baslik": "Dibe çakıl koymak drenajı artırmaz",
+  "metin": "Su, katman sınırında birikebilir. Delikli saksı ve geçirgen toprak kullan."
+ },
+ {
+  "id": 5,
+  "baslik": "Toprak saksı terler",
+  "metin": "Gözenekli olduğu için plastikten daha hızlı kurur."
+ },
+ {
+  "id": 6,
+  "baslik": "Büyük saksı her zaman iyi değil",
+  "metin": "Fazla toprak uzun süre ıslak kalır. Bir boy büyüğünü seç."
+ },
+ {
+  "id": 7,
+  "baslik": "Bitki suyun çoğunu havaya verir",
+  "metin": "Kökten alınan suyun büyük kısmı yapraklardan buharlaşır."
+ },
+ {
+  "id": 8,
+  "baslik": "Yaprağın altında gözenekler var",
+  "metin": "Birçok bitkide gaz alışverişi gözenekleri çoğunlukla alt yüzdedir. Zararlı ararken de oraya bak."
+ },
+ {
+  "id": 9,
+  "baslik": "Kaktüs gece nefes alır",
+  "metin": "Su kaybını azaltmak için gözeneklerini çoğunlukla gece açar."
+ },
+ {
+  "id": 10,
+  "baslik": "Tozlu yaprak az ışık alır",
+  "metin": "Geniş yaprakları nemli bezle nazikçe sil."
+ },
+ {
+  "id": 11,
+  "baslik": "Saksını döndür",
+  "metin": "Bitki ışığa doğru eğilir. Haftada bir çeyrek tur dengeli büyütür."
+ },
+ {
+  "id": 12,
+  "baslik": "Uzayıp solmak ışık çığlığıdır",
+  "metin": "İnce, uzun ve açık renk sürgünler çoğu kez ışık yetersizliğini gösterir."
+ },
+ {
+  "id": 13,
+  "baslik": "Her sarı yaprak hastalık değil",
+  "metin": "En alttaki yaşlı yaprağın ara sıra sararması normaldir."
+ },
+ {
+  "id": 14,
+  "baslik": "Hangi yaprak sararıyor",
+  "metin": "Azot eksikliği genelde yaşlı, demir eksikliği genç yapraklarda başlar."
+ },
+ {
+  "id": 15,
+  "baslik": "Beyaz kabuk",
+  "metin": "Toprak üstündeki beyazlık tuz veya kireç birikimi olabilir. Delikli saksıdan bol su geçir."
+ },
+ {
+  "id": 16,
+  "baslik": "Sabah sulamak iyidir",
+  "metin": "Gün boyu su kullanılır, yapraklar gece ıslak kalmaz."
+ },
+ {
+  "id": 17,
+  "baslik": "Buz gibi su verme",
+  "metin": "Özellikle tropik bitkiler için oda sıcaklığında su daha güvenlidir."
+ },
+ {
+  "id": 18,
+  "baslik": "Kahve telvesi mucize değil",
+  "metin": "Üste yığılırsa sıkışıp su geçirmeyebilir. Komposta katmak daha iyidir."
+ },
+ {
+  "id": 19,
+  "baslik": "Yumurta kabuğu yavaştır",
+  "metin": "Kalsiyumu çok yavaş bırakır; acil bir eksikliği çözmez."
+ },
+ {
+  "id": 20,
+  "baslik": "Domatesin dibindeki siyah leke",
+  "metin": "Çoğu kez düzensiz sulamayla bitkinin kalsiyum taşıyamamasından olur."
+ },
+ {
+  "id": 21,
+  "baslik": "Domates gövdesinden kök çıkar",
+  "metin": "Fideyi derin dikersen gömülen gövde de kök salar."
+ },
+ {
+  "id": 22,
+  "baslik": "Çileğin üstündeki noktalar",
+  "metin": "Her biri aslında içinde tohum olan minik bir meyvedir."
+ },
+ {
+  "id": 23,
+  "baslik": "Fesleğenin tepesini kopar",
+  "metin": "Yaprak çiftinin hemen üstünden koparınca dallanır."
+ },
+ {
+  "id": 24,
+  "baslik": "Fesleğen soğuğu sevmez",
+  "metin": "Yaklaşık 10 derecenin altında yaprakları kararabilir."
+ },
+ {
+  "id": 25,
+  "baslik": "Pothos çoğaltmanın sırrı boğum",
+  "metin": "Suya koyduğun dalda en az bir boğum olmalı; tek yaprak yeni sürgün vermez."
+ },
+ {
+  "id": 26,
+  "baslik": "Orkide kökü renk değiştirir",
+  "metin": "Islakken yeşil, susayınca gümüş gri görünür."
+ },
+ {
+  "id": 27,
+  "baslik": "Orkideye buz koyma",
+  "metin": "Tropik köklere soğuk iyi gelmez; saksıyı kısa süre suya daldırıp süzdür."
+ },
+ {
+  "id": 28,
+  "baslik": "Sulu yaprak ipucu",
+  "metin": "Sukulentte buruşuk yaprak susuzluğu, saydam ve yumuşak yaprak fazla suyu düşündürür."
+ },
+ {
+  "id": 29,
+  "baslik": "Küçük sinekler",
+  "metin": "Toprak sinekleri sürekli nemli toprağı sever. Üst katın kurumasına izin ver."
+ },
+ {
+  "id": 30,
+  "baslik": "Barış çiçeği bayılır",
+  "metin": "Susayınca sarkar, sulanınca toparlanır; yine de bunu alışkanlık yapma."
+ },
+ {
+  "id": 31,
+  "baslik": "Zambak kediler için çok tehlikeli",
+  "metin": "Yaprağı, poleni, hatta vazo suyu bile ciddi zehirlenme yapabilir. Temasta hemen veterineri ara."
+ },
+ {
+  "id": 32,
+  "baslik": "Evde hava temizleme abartılıyor",
+  "metin": "Normal odada birkaç saksının etkisi çok küçüktür; havalandırmayı unutma."
+ },
+ {
+  "id": 33,
+  "baslik": "Bitkiler de oksijen kullanır",
+  "metin": "Gece gündüz solunum yapar; yatak odasındaki birkaç saksı sorun değildir."
+ },
+ {
+  "id": 34,
+  "baslik": "Monstera delikleri",
+  "metin": "Yaprak yarıkları bitki olgunlaştıkça ve yeterli ışık aldıkça belirginleşir."
+ },
+ {
+  "id": 35,
+  "baslik": "Hava kökünü kesmeden düşün",
+  "metin": "Monsteranın hava kökleri tutunmaya ve su almaya yardım eder."
+ },
+ {
+  "id": 36,
+  "baslik": "Kışın az sula",
+  "metin": "Işık azalınca büyüme yavaşlar ve toprak daha geç kurur."
+ },
+ {
+  "id": 37,
+  "baslik": "Yeni bitkiyi ayrı tut",
+  "metin": "Bir iki hafta uzakta gözle; zararlı diğerlerine bulaşmasın."
+ },
+ {
+  "id": 38,
+  "baslik": "Kahverengi uçlar",
+  "metin": "Kuru hava, düzensiz sulama veya tuz birikimi olabilir."
+ },
+ {
+  "id": 39,
+  "baslik": "Küstüm otu dokununca kapanır",
+  "metin": "Yapraklarındaki hücrelerin su basıncı hızla değişir."
+ },
+ {
+  "id": 40,
+  "baslik": "Genç ayçiçeği güneşi izler",
+  "metin": "Olgunlaşınca başı çoğunlukla doğuya dönük kalır."
+ }
+]
