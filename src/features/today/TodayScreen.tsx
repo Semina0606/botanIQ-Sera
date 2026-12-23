@@ -5,6 +5,7 @@ import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import dailyFacts from '../../../veri/gunluk-bilgiler.json';
 import type { MainTabParamList } from '../../app/RootNavigator';
+import { AddPlantModal } from '../../components/AddPlantModal';
 import { AppButton } from '../../components/AppButton';
 import { FactCard } from '../../components/FactCard';
 import { NotificationPermissionCard } from '../../components/NotificationPermissionCard';
@@ -17,6 +18,7 @@ import {
   OfflineBanner,
   SkeletonList,
 } from '../../components/ScreenState';
+import { TodayPlantScannerSection } from '../../components/TodayPlantScannerSection';
 import { useAuthStore } from '../../stores/useAuthStore';
 import { useNetworkStore } from '../../stores/useNetworkStore';
 import { useNotificationStore } from '../../stores/useNotificationStore';
@@ -51,6 +53,7 @@ export function TodayScreen() {
   const waterPlant = usePlantStore((s) => s.waterPlant);
   const snoozeStillMoist = usePlantStore((s) => s.snoozeStillMoist);
   const editPlant = usePlantStore((s) => s.editPlant);
+  const addPlant = usePlantStore((s) => s.addPlant);
 
   const notifHydrated = useNotificationStore((s) => s.isHydrated);
   const permissionStatus = useNotificationStore((s) => s.permissionStatus);
@@ -61,6 +64,10 @@ export function TodayScreen() {
   const navigation = useNavigation<BottomTabNavigationProp<MainTabParamList>>();
   const [factIndex, setFactIndex] = useState(getInitialFactIndex);
   const [selectedPlantId, setSelectedPlantId] = useState<string | null>(null);
+  const [isAddModalOpen, setIsAddModalOpen] = useState(false);
+  const [addModalSpeciesId, setAddModalSpeciesId] = useState<string | null>(
+    null
+  );
   const [nowMs, setNowMs] = useState(() => Date.now());
 
   useEffect(() => {
@@ -275,7 +282,32 @@ export function TodayScreen() {
             onNext={() => setFactIndex((prev) => (prev + 1) % dailyFacts.length)}
           />
         ) : null}
+
+        <TodayPlantScannerSection
+          uid={uid}
+          plants={plants}
+          duePlants={duePlants}
+          thirstyPlantIds={sensorThirstyAlerts.map((item) => item.plant.id)}
+          onAddPlantFromScan={(matchedSpeciesId) => {
+            setAddModalSpeciesId(matchedSpeciesId);
+            setIsAddModalOpen(true);
+          }}
+        />
       </ScrollView>
+
+      <AddPlantModal
+        visible={isAddModalOpen}
+        initialSpeciesId={addModalSpeciesId}
+        isSaving={isSaving}
+        onClose={() => {
+          setIsAddModalOpen(false);
+          setAddModalSpeciesId(null);
+        }}
+        onSubmit={async (input) => {
+          if (!uid) return false;
+          return addPlant(uid, input);
+        }}
+      />
 
       <PlantDetailModal
         plantId={selectedPlantId}

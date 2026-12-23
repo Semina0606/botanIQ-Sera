@@ -13,6 +13,7 @@ import dailyFacts from '../../../veri/gunluk-bilgiler.json';
 import { AddPlantModal } from '../../components/AddPlantModal';
 import { AppButton } from '../../components/AppButton';
 import { FactCard } from '../../components/FactCard';
+import { PlantIdentifyModal } from '../../components/PlantIdentifyModal';
 import { OfflineBanner } from '../../components/ScreenState';
 import { SPECIES_LIST } from '../../data/speciesGuide';
 import { useAuthStore } from '../../stores/useAuthStore';
@@ -33,6 +34,7 @@ export function DiscoverScreen() {
   const [search, setSearch] = useState('');
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const [addSpeciesId, setAddSpeciesId] = useState<string | null>(null);
+  const [isIdentifyOpen, setIsIdentifyOpen] = useState(false);
 
   const fact = dailyFacts[factIndex] ?? dailyFacts[0];
   const uid = user?.uid ?? '';
@@ -65,6 +67,33 @@ export function DiscoverScreen() {
             onNext={() => setFactIndex((prev) => (prev + 1) % dailyFacts.length)}
           />
         ) : null}
+
+        <View style={[styles.identifyCard, { backgroundColor: colors.card }]}>
+          <View style={styles.identifyRow}>
+            <View
+              style={[
+                styles.identifyIcon,
+                { backgroundColor: colors.waterSurface },
+              ]}
+            >
+              <Ionicons name="camera-outline" size={20} color={colors.leaf} />
+            </View>
+            <View style={styles.flex}>
+              <Text style={[styles.identifyTitle, { color: colors.ink }]}>
+                Fotoğrafla Bitki Tanı
+              </Text>
+              <Text style={[styles.identifySub, { color: colors.muted }]}>
+                Hangi bitkiye benzediğini, ideal ortam sıcaklığını ve bakım
+                önerilerini öğren.
+              </Text>
+            </View>
+          </View>
+          <AppButton
+            label="Fotoğraf çek veya seç"
+            variant="ghost"
+            onPress={() => setIsIdentifyOpen(true)}
+          />
+        </View>
 
         <Text style={[styles.sectionTitle, { color: colors.ink }]}>
           Bakım rehberi
@@ -165,6 +194,13 @@ export function DiscoverScreen() {
           return addPlant(uid, input);
         }}
       />
+
+      <PlantIdentifyModal
+        visible={isIdentifyOpen}
+        uid={uid}
+        onClose={() => setIsIdentifyOpen(false)}
+        onAddMatchedSpecies={(speciesId) => setAddSpeciesId(speciesId)}
+      />
     </SafeAreaView>
   );
 }
@@ -263,5 +299,33 @@ const styles = StyleSheet.create({
   },
   addBtn: {
     marginTop: 8,
+  },
+  identifyCard: {
+    borderRadius: 22,
+    padding: 16,
+    marginBottom: 14,
+    gap: 12,
+  },
+  identifyRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+  },
+  identifyIcon: {
+    width: 42,
+    height: 42,
+    borderRadius: 14,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  identifyTitle: {
+    fontFamily: fonts.heading,
+    fontSize: 17,
+    marginBottom: 2,
+  },
+  identifySub: {
+    fontFamily: fonts.body,
+    fontSize: 13,
+    lineHeight: 18,
   },
 });

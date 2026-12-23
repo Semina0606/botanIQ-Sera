@@ -352,9 +352,54 @@ def check_and_increment_ai_quota(
     return True
 
 
-def build_mock_ai_result(species_id: str, nickname: str) -> dict[str, Any]:
-    label = nickname.strip() or species_id.strip() or "Bitki"
+KNOWN_SPECIES_IDS = (
+    "feslegen",
+    "domates",
+    "biber",
+    "cilek",
+    "nane",
+    "monstera",
+    "pothos",
+    "baris",
+    "pasa",
+    "aloe",
+    "kaktus",
+    "orkide",
+)
+VALID_HEALTH_STATUSES = ("healthy", "attention", "sick", "unclear")
+
+
+def build_mock_ai_result(
+    species_id: str,
+    nickname: str,
+    scan_focus: str = "full",
+) -> dict[str, Any]:
+    label = nickname.strip() or species_id.strip() or "Deve Tabanı (Monstera)"
+    matched_id = species_id.strip() if species_id.strip() in KNOWN_SPECIES_IDS else "monstera"
+    needs_closeup = scan_focus != "leaf_closeup"
     return {
+        "detectedSpecies": label,
+        "scientificName": "Monstera deliciosa",
+        "matchedSpeciesId": matched_id,
+        "temperatureRange": "18–26 °C",
+        "humidityRange": "%50–70",
+        "lightNeed": "Parlak, dolaylı ışık",
+        "wateringIntervalHint": "7–10 günde bir",
+        "soilTip": "Üst 3-5 cm toprak kuruysa sula",
+        "petWarning": "Kedi ve köpek için zehirli olabilir" if matched_id in ("monstera", "pothos", "baris", "pasa") else None,
+        "healthStatus": "healthy",
+        "healthScore": 88,
+        "healthHeadline": "Genel görünüm sağlıklı, yaprak uçlarında hafif kuruluk izlenebilir",
+        "diseaseFindings": [
+            "Belirgin mantar veya bakteriyel leke tespit edilmedi.",
+            "Yaprak uçlarında düşük nem kaynaklı hafif kuruluk izi olabilir.",
+        ],
+        "needsLeafCloseUp": needs_closeup,
+        "leafPromptMessage": (
+            "Daha detaylı hastalık ve zararlı kontrolü için bitkinin tek bir yaprağını 15-20 cm mesafeden çekip gönder."
+            if needs_closeup
+            else None
+        ),
         "summary": f"{label} yaprağı genel olarak sağlıklı görünüyor; uçlarda hafif kuruluk veya ışık stresi olabilir.",
         "observations": [
             "Yaprak rengi genel olarak canlı yeşil tonda.",
@@ -362,6 +407,7 @@ def build_mock_ai_result(species_id: str, nickname: str) -> dict[str, Any]:
             "Belirgin mantar veya zararlı lekesi saptanmadı.",
         ],
         "suggestions": [
+            "Ortam sıcaklığını 18–26 °C aralığında tut.",
             "Sulama öncesi toprağın üst 2-3 cm derinliğini parmağınla kontrol et.",
             "Doğrudan öğle güneşi yerine aydınlık dolaylı ışık tercih et.",
         ],
@@ -376,20 +422,41 @@ def analyze_leaf_with_gemini(
     nickname: str,
     api_key: str,
     model: str = DEFAULT_GEMINI_MODEL,
+    scan_focus: str = "full",
 ) -> dict[str, Any]:
     """Call Gemini Vision REST API with the resized leaf image."""
     import requests
 
     clean_b64 = image_base64.split(",", 1)[-1].strip()
     plant_label = nickname.strip() or species_id.strip() or "ev bitkisi"
+    known_ids_text = ", ".join(KNOWN_SPECIES_IDS)
     prompt = (
-        f"Bu fotoğraf bir '{plant_label}' bitkisinin yaprağına aittir. "
-        "Türkçe olarak kısa ve anlaşılır bir JSON yanıtı ver. "
-        "Kesin hastalık teşhisi koyma; gözlem ve bakım önerisi sun. "
+        f"Bu fotoğraf bir '{plant_label}' bitkisine veya yaprağına aittir (çekim modu: {scan_focus}). "
+        "Fotoğraftaki bitkinin hangi bitki olduğunu, bakım özelliklerini, hasta olup olmadığını (sağlık kontrolü) "
+        "ve bakım önerilerini Türkçe olarak kısa JSON ile ver. "
+        "Eğer fotoğrafta bitki uzaktaysa, bulanıksa veya yaprak yüzeyi net seçilemiyorsa "
+        "needsLeafCloseUp alanını true yap ve leafPromptMessage alanında kullanıcıya bitkinin yaprağını yakından çekip göndermesini söyle. "
+        f"Eğer tür şu rehber ID'lerinden birine uyuyorsa matchedSpeciesId alanına yaz, uymuyorsa boş bırak: [{known_ids_text}]. "
+        "Kesin tıbbi/zirai teşhis koyma; görsel gözlem ve bakım önerisi sun. "
         "JSON şeması tam olarak şu alanları içersin: "
-        '{"summary": "1-2 cümlelik özet", '
+        '{"detectedSpecies": "Bitkinin Türkçe adı", '
+        '"scientificName": "Latince bilimsel adı", '
+        '"matchedSpeciesId": "monstera veya boş", '
+        '"temperatureRange": "18-26 °C", '
+        '"humidityRange": "%50-70", '
+        '"lightNeed": "Parlak, dolaylı ışık", '
+        '"wateringIntervalHint": "7-10 günde bir", '
+        '"soilTip": "Toprak kontrol yöntemi", '
+        '"petWarning": "Evcil hayvan uyarısı varsa yaz yoksa null", '
+        '"healthStatus": "healthy | attention | sick | unclear", '
+        '"healthScore": 85, '
+        '"healthHeadline": "Kısa sağlık durumu başlığı (örn. Sağlıklı görünüyor / Yaprakta leke ve stres belirtisi var)", '
+        '"diseaseFindings": ["hastalık/zararlı/stres kontrol bulgusu 1", "bulgu 2"], '
+        '"needsLeafCloseUp": false, '
+        '"leafPromptMessage": "Yaprağı yakından çekip göndermesi gerekiyorsa uyarı mesajı", '
+        '"summary": "1-2 cümlelik özet", '
         '"observations": ["gözlem 1", "gözlem 2"], '
-        '"suggestions": ["öneri 1", "öneri 2"]}.'
+        '"suggestions": ["bakım önerisi 1", "bakım önerisi 2", "bakım önerisi 3"]}.'
     )
 
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
@@ -440,9 +507,42 @@ def analyze_leaf_with_gemini(
         str(item).strip()
         for item in (parsed.get("suggestions") or [])
         if str(item).strip()
+    ][:5]
+    disease_findings = [
+        str(item).strip()
+        for item in (parsed.get("diseaseFindings") or [])
+        if str(item).strip()
     ][:4]
 
+    raw_status = str(parsed.get("healthStatus") or "healthy").strip().lower()
+    health_status = raw_status if raw_status in VALID_HEALTH_STATUSES else "healthy"
+
+    raw_score = parsed.get("healthScore")
+    health_score: Optional[int] = None
+    if _is_valid_number(raw_score):
+        health_score = max(0, min(100, int(round(float(raw_score)))))
+
+    raw_matched = str(parsed.get("matchedSpeciesId") or "").strip().lower()
+    matched_species_id = raw_matched if raw_matched in KNOWN_SPECIES_IDS else None
+
+    needs_leaf_closeup = bool(parsed.get("needsLeafCloseUp")) or health_status == "unclear"
+
     return {
+        "detectedSpecies": str(parsed.get("detectedSpecies") or "").strip() or None,
+        "scientificName": str(parsed.get("scientificName") or "").strip() or None,
+        "matchedSpeciesId": matched_species_id,
+        "temperatureRange": str(parsed.get("temperatureRange") or "").strip() or None,
+        "humidityRange": str(parsed.get("humidityRange") or "").strip() or None,
+        "lightNeed": str(parsed.get("lightNeed") or "").strip() or None,
+        "wateringIntervalHint": str(parsed.get("wateringIntervalHint") or "").strip() or None,
+        "soilTip": str(parsed.get("soilTip") or "").strip() or None,
+        "petWarning": str(parsed.get("petWarning") or "").strip() or None,
+        "healthStatus": health_status,
+        "healthScore": health_score,
+        "healthHeadline": str(parsed.get("healthHeadline") or "").strip() or None,
+        "diseaseFindings": disease_findings,
+        "needsLeafCloseUp": needs_leaf_closeup,
+        "leafPromptMessage": str(parsed.get("leafPromptMessage") or "").strip() or None,
         "summary": summary,
         "observations": observations,
         "suggestions": suggestions,
@@ -495,6 +595,7 @@ def process_ai_request(
 
     species_id = str(req_data.get("speciesId") or "")
     nickname = str(req_data.get("nickname") or "")
+    scan_focus = str(req_data.get("scanFocus") or "full")
 
     try:
         if ai_mode == "gemini" and api_key.strip():
@@ -504,9 +605,14 @@ def process_ai_request(
                 nickname,
                 api_key.strip(),
                 model,
+                scan_focus=scan_focus,
             )
         else:
-            result_body = build_mock_ai_result(species_id, nickname)
+            result_body = build_mock_ai_result(
+                species_id,
+                nickname,
+                scan_focus=scan_focus,
+            )
     except Exception as exc:  # noqa: BLE001
         error_payload = {
             "error": f"Yaprak analizi tamamlanamadı: {exc}",

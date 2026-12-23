@@ -57,9 +57,37 @@ export const emailOnlySchema = z.object({
 });
 export type EmailOnly = z.infer<typeof emailOnlySchema>;
 
+export const plantHealthStatusSchema = z.enum([
+  'healthy',
+  'attention',
+  'sick',
+  'unclear',
+]);
+export type PlantHealthStatus = z.infer<typeof plantHealthStatusSchema>;
+
+export const scanFocusModeSchema = z.enum(['full', 'leaf_closeup']);
+export type ScanFocusMode = z.infer<typeof scanFocusModeSchema>;
+
 export const leafAnalysisResultSchema = z.object({
   id: z.string().min(1),
   plantId: z.string().optional(),
+  detectedSpecies: z.string().optional(),
+  scientificName: z.string().optional(),
+  matchedSpeciesId: z.string().optional(),
+  temperatureRange: z.string().optional(),
+  humidityRange: z.string().optional(),
+  lightNeed: z.string().optional(),
+  wateringIntervalHint: z.string().optional(),
+  soilTip: z.string().optional(),
+  petWarning: z.string().nullable().optional(),
+  healthStatus: plantHealthStatusSchema.optional(),
+  healthScore: z.number().min(0).max(100).optional(),
+  healthHeadline: z.string().optional(),
+  diseaseFindings: z.array(z.string()).default([]),
+  needsLeafCloseUp: z.boolean().default(false),
+  leafPromptMessage: z.string().optional(),
+  scanFocus: scanFocusModeSchema.optional(),
+  imageUri: z.string().optional(),
   summary: z.string().min(1),
   observations: z.array(z.string()).default([]),
   suggestions: z.array(z.string()).default([]),

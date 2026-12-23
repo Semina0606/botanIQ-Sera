@@ -232,6 +232,34 @@ export function LeafAnalysisModal({
                 {result.summary}
               </Text>
 
+              {result.detectedSpecies ||
+              result.temperatureRange ||
+              result.humidityRange ||
+              result.lightNeed ? (
+                <View style={styles.envBlock}>
+                  {result.detectedSpecies ? (
+                    <Text style={[styles.envLine, { color: colors.ink }]}>
+                      Benzediği tür: {result.detectedSpecies}
+                    </Text>
+                  ) : null}
+                  {result.temperatureRange ? (
+                    <Text style={[styles.envLine, { color: colors.muted }]}>
+                      Ortam sıcaklığı: {result.temperatureRange}
+                    </Text>
+                  ) : null}
+                  {result.humidityRange ? (
+                    <Text style={[styles.envLine, { color: colors.muted }]}>
+                      Ortam nemi: {result.humidityRange}
+                    </Text>
+                  ) : null}
+                  {result.lightNeed ? (
+                    <Text style={[styles.envLine, { color: colors.muted }]}>
+                      Işık: {result.lightNeed}
+                    </Text>
+                  ) : null}
+                </View>
+              ) : null}
+
               {result.observations.length > 0 ? (
                 <View style={styles.listBlock}>
                   <Text style={[styles.subHeading, { color: colors.ink }]}>
@@ -378,6 +406,8 @@ const styles = StyleSheet.create({
   },
   sectionTitle: { fontFamily: fonts.heading, fontSize: 18 },
   summaryText: { fontFamily: fonts.body, fontSize: 15, lineHeight: 22 },
+  envBlock: { gap: 3, marginTop: 2 },
+  envLine: { fontFamily: fonts.bodyMedium, fontSize: 13, lineHeight: 18 },
   listBlock: { gap: 4, marginTop: 4 },
   subHeading: { fontFamily: fonts.bodyBold, fontSize: 14 },
   bulletText: { fontFamily: fonts.body, fontSize: 14, lineHeight: 20 },

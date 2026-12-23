@@ -107,6 +107,9 @@ class GatewayLeafAnalysisTests(unittest.TestCase):
             self.assertNotIn("aiRequests/u1/req1", db.store)
             self.assertIn("aiResults/u1/req1", db.store)
             self.assertTrue(res["isDemo"])
+            self.assertEqual(res["healthStatus"], "healthy")
+            self.assertIsInstance(res["diseaseFindings"], list)
+            self.assertTrue(res["needsLeafCloseUp"])
             self.assertIn("kesin teşhis değildir", res["disclaimer"].lower())
 
 
